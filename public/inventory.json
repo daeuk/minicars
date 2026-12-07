@@ -1,7 +1,9 @@
 {
-  "updated": "2026-12-07T06:05:06.700892+00:00",
+  "updated": "2026-12-07T15:07:18.085478+00:00",
   "shops": [
     "다캐64",
+    "카라운드몰",
+    "오토모듬",
     "카자몰",
     "디디토이"
   ],
@@ -16,7 +18,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=478",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:03:59.774663+00:00"
+      "checked": "2026-12-07T15:04:51.008357+00:00"
     },
     {
       "brand": "MINI GT",
@@ -27,7 +29,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=477",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:00.586821+00:00"
+      "checked": "2026-12-07T15:04:51.881028+00:00"
     },
     {
       "brand": "MINI GT",
@@ -38,7 +40,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=476",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:01.439472+00:00"
+      "checked": "2026-12-07T15:04:52.729649+00:00"
     },
     {
       "brand": "MINI GT",
@@ -49,7 +51,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=475",
       "line": "Kaido House",
       "rare": null,
-      "checked": "2026-12-07T06:04:03.001668+00:00"
+      "checked": "2026-12-07T15:04:53.536674+00:00"
     },
     {
       "brand": "MINI GT",
@@ -60,7 +62,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=474",
       "line": "Kaido House",
       "rare": null,
-      "checked": "2026-12-07T06:04:04.039036+00:00"
+      "checked": "2026-12-07T15:04:54.336379+00:00"
     },
     {
       "brand": "MINI GT",
@@ -71,7 +73,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=473",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:04.880958+00:00"
+      "checked": "2026-12-07T15:04:55.183285+00:00"
     },
     {
       "brand": "MINI GT",
@@ -82,7 +84,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=472",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:05.704898+00:00"
+      "checked": "2026-12-07T15:04:56.011303+00:00"
     },
     {
       "brand": "MINI GT",
@@ -93,7 +95,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=470",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:06.538542+00:00"
+      "checked": "2026-12-07T15:04:56.829978+00:00"
     },
     {
       "brand": "MINI GT",
@@ -104,7 +106,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=465",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:08.907568+00:00"
+      "checked": "2026-12-07T15:04:59.175888+00:00"
     },
     {
       "brand": "MINI GT",
@@ -115,7 +117,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=464",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:09.733540+00:00"
+      "checked": "2026-12-07T15:05:00.046265+00:00"
     },
     {
       "brand": "MINI GT",
@@ -126,7 +128,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=462",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:10.558646+00:00"
+      "checked": "2026-12-07T15:05:00.848255+00:00"
     },
     {
       "brand": "MINI GT",
@@ -137,7 +139,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=458",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:11.404946+00:00"
+      "checked": "2026-12-07T15:05:02.973211+00:00"
     },
     {
       "brand": "MINI GT",
@@ -148,7 +150,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=457",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:12.269371+00:00"
+      "checked": "2026-12-07T15:05:04.129956+00:00"
     },
     {
       "brand": "MINI GT",
@@ -159,7 +161,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=453",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:13.112456+00:00"
+      "checked": "2026-12-07T15:05:05.150660+00:00"
     },
     {
       "brand": "MINI GT",
@@ -170,7 +172,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=449",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:16.622022+00:00"
+      "checked": "2026-12-07T15:05:09.349204+00:00"
     },
     {
       "brand": "MINI GT",
@@ -181,7 +183,7 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=411",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:28.989542+00:00"
+      "checked": "2026-12-07T15:05:22.407443+00:00"
     },
     {
       "brand": "MINI GT",
@@ -192,29 +194,1074 @@
       "url": "https://dacae64.shop/product/detail.html?product_no=410",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:29.808720+00:00"
+      "checked": "2026-12-07T15:05:23.271985+00:00"
     },
     {
-      "brand": "POP RACE",
-      "shop": "카자몰",
-      "name": "카자몰 팝레이스 1:64 닛산 스카이라인 GT-R (R32) 크리스탈 화이트 - PR640157 (후드/트렁크 오픈)",
-      "price": 34000,
-      "image": "photos/cazamall-152761.jpg",
-      "url": "https://cazamall.co.kr/product/detail.html?product_no=152761",
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1303) 1/64 맥라렌 F1 - 블루 블랙 메탈릭",
+      "price": 18000,
+      "image": "photos/caroundmall-11860.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11860",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:47.547453+00:00"
+      "checked": "2026-12-07T15:05:40.858940+00:00"
     },
     {
-      "brand": "POP RACE",
-      "shop": "카자몰",
-      "name": "카자몰 팝레이스 x Xcartoys 1:64 닛산 스카이라인 GT-R V8 드리프트 켄메리 S34-02 (후드/트렁크 오픈)",
-      "price": 39000,
-      "image": "photos/cazamall-152760.jpg",
-      "url": "https://cazamall.co.kr/product/detail.html?product_no=152760",
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(918E-BL) 1/64 랜드로버 디펜더 110 크루 캡 / 007 스카이폴 / 영어 포스터 버전 블리스터 패키지",
+      "price": 22000,
+      "image": "photos/caroundmall-11861.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11861",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:48.336626+00:00"
+      "checked": "2026-12-07T15:05:41.569626+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1335-BL) 1/64 토요타 벨파이어 40 KUHL - 골드 메탈릭 (블리스터 패키지)",
+      "price": 24000,
+      "image": "photos/caroundmall-11978.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11978",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:42.281507+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1309-BL) 1/64 랜드로버 디펜더 110 1998 - 카멜 트로피 Tierra del Fuego CT.10 USA (블리스터 패키지)",
+      "price": 24000,
+      "image": "photos/caroundmall-11977.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11977",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:42.997777+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG307) 1/64 카이도하우스 BBS 텐트 V2 디오라마",
+      "price": 14000,
+      "image": "photos/caroundmall-11975.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11975",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:05:44.291482+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG277) 1/64 닛산 스카이라인 GT-R (R32) KHTC V1 - 그린",
+      "price": 30000,
+      "image": "photos/caroundmall-11974.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11974",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:05:44.972515+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1345) 1/64 현대 아이오닉 5 N - 퍼포먼스 블루 매트 (Korea Exclusive)",
+      "price": 20000,
+      "image": "photos/caroundmall-11973.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11973",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:45.643205+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1344) 1/64 현대 아이오닉 6 N - 퍼포먼스 블루 펄 (Korea Exclusive)",
+      "price": 20000,
+      "image": "photos/caroundmall-11972.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11972",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:46.319527+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1335) 1/64 토요타 벨파이어 40 KUHL - 골드 메탈릭",
+      "price": 22000,
+      "image": "photos/caroundmall-11971.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11971",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:47.012969+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1333) 1/64 닛산 GT-R 니스모 2024 츠쿠바 양산차 랩 레코드 (마츠다 피규어 포함 / Tsugio Matsuda Collection No.4)",
+      "price": 29000,
+      "image": "photos/caroundmall-11970.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11970",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:47.704944+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1309) 1/64 랜드로버 디펜더 110 1998 - 카멜 트로피 Tierra del Fuego CT.10 USA",
+      "price": 22000,
+      "image": "photos/caroundmall-11969.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11969",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:48.382045+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1226) 1/64 LB WORKS 람보르기니 우라칸 GT STREET CUSTOMS",
+      "price": 20000,
+      "image": "photos/caroundmall-11968.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11968",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:49.072770+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1325-BL) 1/64 피아트 아바스 595 LB-WORKS x Abas Works 1000 TC Tribute (블리스터 패키지)",
+      "price": 22000,
+      "image": "photos/caroundmall-11930.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11930",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:49.781190+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1307-BL) 1/64 랜드로버 디펜더 90 1985 - 카멜 트로피 Borneo Team Japan (블리스터 패키지)",
+      "price": 22000,
+      "image": "photos/caroundmall-11927.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11927",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:50.476800+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1238-BL) 1/64 닛산 스카이라인 GT-R (R32) LBWK 카이도웍스 AMOCULTURE (블리스터 패키지)",
+      "price": 22000,
+      "image": "photos/caroundmall-11924.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11924",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:51.168402+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG304) 1/64 쉐보레 카마로 카이도 웍스 TA V1",
+      "price": 30000,
+      "image": "photos/caroundmall-11920.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11920",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:05:51.825456+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG255) 1/64 혼다 NSX 카이도 레이싱 V1",
+      "price": 30000,
+      "image": "photos/caroundmall-11919.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11919",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:05:52.503672+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG198) 1/64 혼다 시빅 (EF) 카이도 Loop Spec V1",
+      "price": 30000,
+      "image": "photos/caroundmall-11918.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11918",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:05:53.175644+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(916E-BL) 1/64 애스턴마틴 V8 밴티지 / 007 The Living Daylights / 영어 포스터 버전 블리스터 패키지",
+      "price": 22000,
+      "image": "photos/caroundmall-11917.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11917",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:53.860968+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1325) 1/64 피아트 아바스 595 LB-WORKS x Abas Works 1000 TC Tribute",
+      "price": 20000,
+      "image": "photos/caroundmall-11916.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11916",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:54.547477+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1213) 1/64 BMW M4 CS - 블랙 사파이어",
+      "price": 18000,
+      "image": "photos/caroundmall-11915.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11915",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:55.247651+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1163) 1/64 닛산 LB 슈퍼실루엣 180SX 2026 도쿄 오토 살롱 (TAS)",
+      "price": 20000,
+      "image": "photos/caroundmall-11914.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11914",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:55.939002+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG268) 1/64 토요타 AE86 스프린터 트레노 카이도 레이싱 Dev V1",
+      "price": 30000,
+      "image": "photos/caroundmall-11908.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11908",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:05:56.653532+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(917E-BL) 1/64 애스턴마틴 DBS / 007 카지노 로얄 / 영어 포스터 버전 블리스터 패키지",
+      "price": 22000,
+      "image": "photos/caroundmall-11907.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11907",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:57.354550+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1307) 1/64 랜드로버 디펜더 90 1985 - 카멜 트로피 Borneo Team Japan",
+      "price": 20000,
+      "image": "photos/caroundmall-11906.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11906",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:58.056861+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1241) 1/64 BMW M 하이브리드 V8 GTP No.25 2024 IMSA 데이토나 24시",
+      "price": 25000,
+      "image": "photos/caroundmall-11905.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11905",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:59.213773+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1240) 1/64 포드 머스탱 GT3 No.65 2025 IMSA 데이토나24시 우승",
+      "price": 25000,
+      "image": "photos/caroundmall-11904.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11904",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:05:59.901005+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1238) 1/64 닛산 스카이라인 GT-R (R32) LBWK 카이도웍스 AMOCULTURE",
+      "price": 20000,
+      "image": "photos/caroundmall-11903.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11903",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:00.916129+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1229-BL) 1/64 부가티 볼리드 옐로우 (블리스터 패키지)",
+      "price": 26000,
+      "image": "photos/caroundmall-11879.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11879",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:01.635799+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(MGTOM065) 1/64 미니지티 박스 프로텍터 스타터 팩 - 4종 모두 포함 세트",
+      "price": 22000,
+      "image": "photos/caroundmall-11870.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11870",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:02.301930+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(MGTOM048) 1/64 미니지티 박스 프로텍터 타입 D - 직사각형 사이즈 (10개 세트)",
+      "price": 18000,
+      "image": "photos/caroundmall-11869.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11869",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:02.968125+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(MGTOM047) 1/64 미니지티 박스 프로텍터 타입 C - 정사각형 사이즈 (10개 세트)",
+      "price": 11000,
+      "image": "photos/caroundmall-11868.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11868",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:03.633880+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(MGTOM046) 1/64 미니지티 박스 프로텍터 타입 B - SUV 사이즈 (10개 세트)",
+      "price": 9000,
+      "image": "photos/caroundmall-11867.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11867",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:04.441270+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(MGTOM045-10) 1/64 미니지티 박스 프로텍터 타입 A - 기본 사이즈 (10개 세트)",
+      "price": 8000,
+      "image": "photos/caroundmall-11865.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11865",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:05.114905+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG273) 1/64 닛산 스카이라인 GT-R (R32) 카이도웍스 V1 - 와인 레드",
+      "price": 30000,
+      "image": "photos/caroundmall-11864.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11864",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:05.787236+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG292) 1/64 폭스바겐 T1 스트리트 배틀 Spec V1",
+      "price": 30000,
+      "image": "photos/caroundmall-11863.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11863",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:06.452449+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1310-BL) 1/64 랜드로버 디펜더 110 1998 - 카멜 트로피 Tierra del Fuego CT.36 Romania (블리스터 패키지)",
+      "price": 26000,
+      "image": "photos/caroundmall-11862.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11862",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:07.138458+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1310) 1/64 랜드로버 디펜더 110 1998 - 카멜 트로피 Tierra del Fuego CT.36 Romania",
+      "price": 24000,
+      "image": "photos/caroundmall-11859.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11859",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:07.907348+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1316) 1/64 닛산 Z 베일사이드 FFZ400 - Ikazuchi Yellow",
+      "price": 18000,
+      "image": "photos/caroundmall-11858.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11858",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:08.580464+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG238) 1/64 혼다 NSX 타미야 x 카이도하우스 AVANTE V1",
+      "price": 30000,
+      "image": "photos/caroundmall-11807.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11807",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:09.263857+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1318) 1/64 맥라렌 F1 GTR 1995 프리젠테이션",
+      "price": 18000,
+      "image": "photos/caroundmall-11806.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11806",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:09.952389+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1230) 1/64 포드 머스탱 쉘비 GT500 드래곤 스네이크 컨셉 - 크롬 실버",
+      "price": 20000,
+      "image": "photos/caroundmall-11805.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11805",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:10.626469+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1210) 1/64 메르세데스 벤츠 AMG G 63 - 다크 블루 메탈릭",
+      "price": 20000,
+      "image": "photos/caroundmall-11804.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11804",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:11.317000+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1146) 1/64 맥라렌 F1 MCL38 No.81 헝가리 그랑프리 우승 2024 - 오스카 피아스트리",
+      "price": 24000,
+      "image": "photos/caroundmall-11803.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11803",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:12.025267+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1145) 1/64 맥라렌 F1 MCL38 No.4 헝가리 그랑프리 2위 2024 - 란도 노리스",
+      "price": 24000,
+      "image": "photos/caroundmall-11802.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11802",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:12.738779+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG285) 1/64 쉐보레 실버라도 Dually 카이도 스플래쉬 V1",
+      "price": 30000,
+      "image": "photos/caroundmall-11786.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11786",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:13.423975+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG261) 1/64 폭스바겐 T1 GReddy 픽업 V1",
+      "price": 30000,
+      "image": "photos/caroundmall-11785.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11785",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:14.104151+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG241) 1/64 닛산 스카이라인 GT-R (R34) 카이도 웍스 V4",
+      "price": 30000,
+      "image": "photos/caroundmall-11784.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11784",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:15.220476+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1305) 1/64 애스턴마틴 DB5 - 피에스타 레드",
+      "price": 18000,
+      "image": "photos/caroundmall-11783.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11783",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:15.916912+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1231) 1/64 마쯔다 RX-7 LB 슈퍼실루엣 폴리스",
+      "price": 20000,
+      "image": "photos/caroundmall-11782.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11782",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:16.619229+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1229) 1/64 부가티 볼리드 옐로우",
+      "price": 24000,
+      "image": "photos/caroundmall-11781.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11781",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:17.319773+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1120) 1/64 맥라렌 MP4/6 F1 No.1 1991 일본 그랑프리 2위 - 아일톤 세나",
+      "price": 20000,
+      "image": "photos/caroundmall-11780.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11780",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:18.007828+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1123-BL) 1/64 맥라렌 MP4/4 F1 No.11 알랭 프로스트 1988 일본 그랑프리 2위 (블리스터 패키지)",
+      "price": 24000,
+      "image": "photos/caroundmall-11768.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11768",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:18.702930+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1102-BL) 1/64 BMW M3 M 퍼포먼스 투어링 - Sao Paulo Yellow (블리스터 패키지)",
+      "price": 22000,
+      "image": "photos/caroundmall-11765.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11765",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:19.399504+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1242-BL) 1/64 BMW 750IL - 블랙 사파이어 (블리스터 패키지)",
+      "price": 20000,
+      "image": "photos/caroundmall-11684.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11684",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:20.092885+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1312-BL) 1/64 랜드로버 레인지로버 1981 카멜 트로비 수마트라 H.Fischer / W.Bays (블리스터 패키지)",
+      "price": 22000,
+      "image": "photos/caroundmall-11682.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11682",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:20.789032+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1311-BL) 1/64 랜드로버 레인지로버 1981 카멜 트로비 수마트라 N.Sudmann / F.Hofmann (블리스터 패키지)",
+      "price": 22000,
+      "image": "photos/caroundmall-11681.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11681",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:21.487803+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "KaidoHouse x 미니지티(KHMG284) 1/64 닛산 실비아 S13-R 카이도 스플래쉬 V1",
+      "price": 30000,
+      "image": "photos/caroundmall-11680.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11680",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:22.170538+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1312) 1/64 랜드로버 레인지로버 1981 카멜 트로비 수마트라 H.Fischer / W.Bays",
+      "price": 20000,
+      "image": "photos/caroundmall-11679.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11679",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:22.861833+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1311) 1/64 랜드로버 레인지로버 1981 카멜 트로비 수마트라 N.Sudmann / F.Hofmann",
+      "price": 20000,
+      "image": "photos/caroundmall-11678.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11678",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:23.517516+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1242) 1/64 BMW 750IL - 블랙 사파이어",
+      "price": 18000,
+      "image": "photos/caroundmall-11676.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11676",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:24.295758+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1176) 1/64 포드 푸마 랠리1 No.55 M-Sport Ford WRT 2025 몬테카를로 랠리",
+      "price": 24000,
+      "image": "photos/caroundmall-11675.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11675",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:24.978412+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1125) 1/64 메르세데스 벤츠 190E 2.5-16 에볼루션 II No.37 1995 SE 아시아 투어링카 챔피언쉽",
+      "price": 20000,
+      "image": "photos/caroundmall-11674.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11674",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:25.667070+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1239-BL) 1/64 닛산 실비아 (S15) LB 슈퍼실루엣 AMOCULTURE (블리스터 패키지)",
+      "price": 24000,
+      "image": "photos/caroundmall-11658.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11658",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:26.371356+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1167-BL) 1/64 닛산 Z 베일사이드 FFZ400 블루 (블리스터 패키지)",
+      "price": 20000,
+      "image": "photos/caroundmall-11657.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11657",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:27.110451+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1205-BL) 1/64 마쯔다 RX-7 RE-Amemiya Matsukiyo KOKU 3 Rotor NA-7 TAS 2025 Best Tuned Car Award (블리스터 패키지)",
+      "price": 26000,
+      "image": "photos/caroundmall-11656.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11656",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:27.806942+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1195-BL) 1/64 마쯔다 RX-7 RE-Amemiya 2025 D1 GP (블리스터 패키지)",
+      "price": 28000,
+      "image": "photos/caroundmall-11655.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11655",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:28.515889+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1165-BL) 1/64 맥라렌 F1 MCL38 No.81 모나코 그랑프리 2024 2위 - 오스카 피아스트리 (블리스터 패키지)",
+      "price": 26000,
+      "image": "photos/caroundmall-11653.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11653",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:29.206941+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "(블리스터 구매시 할인 구매 / ★단독 구매 불가★) 미니지티(MGTOM050) 1/64 블리스터 프로텍터 타입B- SUV 블리스터팩 사이즈 (한개)",
+      "price": 1200,
+      "image": "photos/caroundmall-11652.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11652",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:29.892708+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "(블리스터 구매시 할인구매 / ★단독구매 불가★) 미니지티(MGTOM049) 1/64 블리스터 프로텍터 타입A - 기본 블리스터팩 사이즈 (한개)",
+      "price": 1200,
+      "image": "photos/caroundmall-11651.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11651",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:30.709886+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "카라운드몰",
+      "name": "미니지티(1164-BL) 1/64 맥라렌 F1 MCL38 No.4 모나코 그랑프리 2024 - 란도 노리스 (블리스터 패키지)",
+      "price": 26000,
+      "image": "photos/caroundmall-11650.jpg",
+      "url": "https://caroundmall.co.kr/product/detail.html?product_no=11650",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:31.407188+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1303) 1:64 맥라렌 F1 - 블루 블랙 메탈릭",
+      "price": 18000,
+      "image": "photos/automodeum-77144.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77144",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:31.986333+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1316) 1:64 닛산 Z 베일사이드 FFZ400 - Ikazuchi Yellow",
+      "price": 18000,
+      "image": "photos/automodeum-77140.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77140",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:32.868986+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1238-BL) 1:64 닛산 스카이라인 GT-R (R32) LBWK 카이도웍스 AMOCULTURE (블리스터 패키지)",
+      "price": 22000,
+      "image": "photos/automodeum-77317.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77317",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:33.731736+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 KaidoHouse x 미니지티(KHMG304) 1:64 쉐보레 카마로 카이도 웍스 TA V1",
+      "price": 30000,
+      "image": "photos/automodeum-77312.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77312",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:34.608917+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 KaidoHouse x 미니지티(KHMG255) 1:64 혼다 NSX 카이도 레이싱 V1",
+      "price": 30000,
+      "image": "photos/automodeum-77310.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77310",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:35.525475+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 KaidoHouse x 미니지티(KHMG268) 1:64 토요타 AE86 스프린터 트레노 카이도 레이싱 Dev V1",
+      "price": 30000,
+      "image": "photos/automodeum-77309.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77309",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:36.407506+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 KaidoHouse x 미니지티(KHMG198) 1:64 혼다 시빅 (EF) 카이도 Loop Spec V1",
+      "price": 30000,
+      "image": "photos/automodeum-77308.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77308",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:37.301348+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(917E-BL) 1:64 애스턴마틴 DBS / 007 카지노 로얄 / 영어 포스터 버전 블리스터 패키지",
+      "price": 22000,
+      "image": "photos/automodeum-77307.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77307",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:38.188968+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(916E-BL) 1:64 애스턴마틴 V8 밴티지 / 007 The Living Daylights / 영어 포스터 버전 블리스터 패키지",
+      "price": 22000,
+      "image": "photos/automodeum-77306.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77306",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:39.106873+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1307) 1:64 랜드로버 디펜더 90 1985 - 카멜 트로피 Borneo Team Japan",
+      "price": 20000,
+      "image": "photos/automodeum-77305.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77305",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:39.983771+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1325) 1:64 피아트 아바스 595 LB-WORKS x Abas Works 1000 TC Tribute",
+      "price": 20000,
+      "image": "photos/automodeum-77304.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77304",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:42.120242+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1241) 1:64 BMW M 하이브리드 V8 GTP No.25 2024 IMSA 데이토나 24시",
+      "price": 25000,
+      "image": "photos/automodeum-77303.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77303",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:43.026098+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1325-BL) 1:64 피아트 아바스 595 LB-WORKS x Abas Works 1000 TC Tribute (블리스터 패키지)",
+      "price": 22000,
+      "image": "photos/automodeum-77302.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77302",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:43.896245+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1213) 1:64 BMW M4 CS - 블랙 사파이어",
+      "price": 18000,
+      "image": "photos/automodeum-77301.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77301",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:44.880399+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1240) 1:64 포드 머스탱 GT3 No.65 2025 IMSA 데이토나24시 우승",
+      "price": 25000,
+      "image": "photos/automodeum-77300.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77300",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:45.825622+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1163) 1:64 닛산 LB 슈퍼실루엣 180SX 2026 도쿄 오토 살롱 (TAS)",
+      "price": 20000,
+      "image": "photos/automodeum-77299.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77299",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:46.829738+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1307-BL) 1:64 랜드로버 디펜더 90 1985 - 카멜 트로피 Borneo Team Japan (블리스터 패키지)",
+      "price": 22000,
+      "image": "photos/automodeum-77298.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77298",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:47.733484+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1240-BL) 1:64 포드 머스탱 GT3 No.65 2025 IMSA 데이토나24시 우승 (블리스터 패키지)",
+      "price": 27000,
+      "image": "photos/automodeum-77296.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77296",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:48.636105+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1238) 1:64 닛산 스카이라인 GT-R (R32) LBWK 카이도웍스 AMOCULTURE",
+      "price": 20000,
+      "image": "photos/automodeum-77295.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77295",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:50.782305+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1242-BL) 1:64 BMW 750IL - 블랙 사파이어 (블리스터 패키지)",
+      "price": 20000,
+      "image": "photos/automodeum-77249.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77249",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:51.702552+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(843-BL) 1:64 닛산 LB-ER34 슈퍼 실루엣 스카이라인 - 레드/블랙 (블리스터 패키지)",
+      "price": 22000,
+      "image": "photos/automodeum-77248.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77248",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:52.656447+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(1229-BL) 1:64 부가티 볼리드 옐로우 (블리스터 패키지)",
+      "price": 26000,
+      "image": "photos/automodeum-77247.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77247",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:53.539448+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(MGTOM046) 1:64 미니지티 박스 프로텍터 타입 B - SUV 사이즈 (10개 세트)",
+      "price": 9000,
+      "image": "photos/automodeum-77154.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77154",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:54.405669+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(MGTOM045-25) 1:64 미니지티 박스 프로텍터 타입 A - 기본 사이즈 (25개 세트)",
+      "price": 17000,
+      "image": "photos/automodeum-77153.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77153",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:55.292227+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 미니지티(MGTOM045-10) 1:64 미니지티 박스 프로텍터 타입 A - 기본 사이즈 (10개 세트)",
+      "price": 8000,
+      "image": "photos/automodeum-77152.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77152",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-07T15:06:56.154774+00:00"
+    },
+    {
+      "brand": "MINI GT",
+      "shop": "오토모듬",
+      "name": "오토모듬 KaidoHouse x 미니지티(KHMG273) 1:64 닛산 스카이라인 GT-R (R32) 카이도웍스 V1 - 와인 레드",
+      "price": 30000,
+      "image": "photos/automodeum-77151.jpg",
+      "url": "https://automodeum.com/product/detail.html?product_no=77151",
+      "line": "Kaido House",
+      "rare": null,
+      "checked": "2026-12-07T15:06:57.047556+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -225,7 +1272,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=5750",
       "line": "RLC",
       "rare": null,
-      "checked": "2026-12-07T06:04:50.098371+00:00"
+      "checked": "2026-12-07T15:07:01.742810+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -236,7 +1283,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=5713",
       "line": "RLC",
       "rare": null,
-      "checked": "2026-12-07T06:04:50.777443+00:00"
+      "checked": "2026-12-07T15:07:02.428868+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -247,7 +1294,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=5695",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:51.491085+00:00"
+      "checked": "2026-12-07T15:07:03.113096+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -258,7 +1305,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=5694",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:52.185433+00:00"
+      "checked": "2026-12-07T15:07:03.924282+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -269,7 +1316,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=5693",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:52.876485+00:00"
+      "checked": "2026-12-07T15:07:04.607930+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -280,7 +1327,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=5239",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:53.569870+00:00"
+      "checked": "2026-12-07T15:07:05.299037+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -291,7 +1338,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=4888",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:54.260433+00:00"
+      "checked": "2026-12-07T15:07:05.962753+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -302,7 +1349,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=4887",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:54.930300+00:00"
+      "checked": "2026-12-07T15:07:06.639746+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -313,7 +1360,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=4064",
       "line": "라인 미표기",
       "rare": null,
-      "checked": "2026-12-07T06:04:55.934120+00:00"
+      "checked": "2026-12-07T15:07:07.848749+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -324,7 +1371,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=3710",
       "line": "라인 미표기",
       "rare": "TH",
-      "checked": "2026-12-07T06:04:56.622766+00:00"
+      "checked": "2026-12-07T15:07:08.533992+00:00"
     },
     {
       "brand": "Hot Wheels",
@@ -335,7 +1382,7 @@
       "url": "https://ddtoy.co.kr/product/detail.html?product_no=3709",
       "line": "라인 미표기",
       "rare": "TH",
-      "checked": "2026-12-07T06:04:57.336930+00:00"
+      "checked": "2026-12-07T15:07:09.349496+00:00"
     }
   ]
 }

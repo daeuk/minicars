@@ -8,7 +8,8 @@ function element(tag, value) {
   return node;
 }
 function render() {
-  const selected = items.filter(item => brand === '전체' || item.brand === brand);
+  const shop = $('#shop').value;
+  const selected = items.filter(item => (brand === '전체' || item.brand === brand) && (!shop || item.shop === shop));
   const order = $('#sort').value;
   selected.sort((a,b) => order === 'brand' ? a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name,'ko') : order === 'low' ? a.price-b.price : b.price-a.price);
   $('#count').textContent = '확인된 재고 ' + selected.length + '건';
@@ -43,6 +44,11 @@ async function start() {
     button.onclick = () => {brand=label;render()};
     $('nav').append(button);
   }
+  for (const shop of data.shops) {
+    const count = items.filter(item => item.shop === shop).length;
+    $('#shop').add(new Option(shop + ' (' + count + '건)', shop));
+  }
+  $('#shop').onchange = render;
   $('#sort').onchange = render;
   render();
 }

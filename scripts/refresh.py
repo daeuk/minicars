@@ -11,9 +11,16 @@ from urllib.parse import quote, urljoin, urlsplit
 ROOT = Path(__file__).resolve().parents[1] / "public"
 SOURCES = [
     ("MINI GT", "다캐64", "https://dacae64.shop", "미니지티", r"미니\s*(지티|gt)|mini\s*gt"),
+    ("MINI GT", "카라운드몰", "https://caroundmall.co.kr", "미니지티", r"미니\s*(지티|gt)|mini\s*gt"),
+    ("MINI GT", "오토모듬", "https://automodeum.com", "미니지티", r"미니\s*(지티|gt)|mini\s*gt"),
     ("POP RACE", "카자몰", "https://cazamall.co.kr", "팝레이스", r"팝\s*레이스|pop\s*race"),
     ("Hot Wheels", "디디토이", "https://ddtoy.co.kr", "핫휠", r"핫\s*휠|hot\s*wheels"),
 ]
+# Retailer product numbers for collector editions shared by the user.
+WATCH = {
+    "카라운드몰": ["11860", "11861"],
+    "오토모듬": ["77144", "77140"],
+}
 RULES = [
     ("RLC", r"\bRLC\b|레드\s*라인\s*클럽"),
     ("프리미엄", r"프리미엄|premium|카\s*컬[처쳐]|블러바드"),
@@ -60,6 +67,8 @@ def collect(source, result):
         if page == 1 and not ids and brand == "POP RACE":
             # The retailer also publishes stable detail pages for these models.
             ids = ["152761", "152760", "153034", "91432"]
+        if page == 1:
+            ids = list(dict.fromkeys(WATCH.get(shop, []) + ids))
         fresh = [i for i in ids if i not in seen]
         if not fresh:
             if page == 1 and not re.search("검색결과가 없습니다|검색 결과가 없습니다", listing):
