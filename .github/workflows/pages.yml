@@ -13,12 +13,11 @@ concurrency:
   group: inventory-pages
   cancel-in-progress: false
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    environment:
-      name: github-pages
-      url: ${{ steps.publish.outputs.page_url }}
+    outputs:
+      incomplete: ${{ steps.check.outputs.incomplete }}
     steps:
       - uses: actions/checkout@v4
       - name: Recheck retailer inventory
@@ -28,7 +27,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      - id: check
+        run: |
+          python3 -c "import json; print('incomplete=' + str(bool(json.load(open('public/inventory.json'))['issues'])).lower())" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
       - id: publish
         uses: actions/deploy-pages@v4
       - name: Report incomplete retailer checks
-        run: python3 -c "import json,sys; sys.exit(bool(json.load(open('public/inventory.json'))['issues']))"
+        if: needs.build.outputs.incomplete == 'true'
+        run: exit 1
