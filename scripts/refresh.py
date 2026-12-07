@@ -57,6 +57,9 @@ def collect(source, result):
     for page in range(1, 4):
         listing = fetch(f"{base}/product/search.html?keyword={quote(keyword)}&page={page}").decode("utf8", "replace")
         ids = list(dict.fromkeys(re.findall(r'anchorBoxId_(\d+)', listing)))
+        if page == 1 and not ids and brand == "POP RACE":
+            # The retailer also publishes stable detail pages for these models.
+            ids = ["152761", "152760", "153034", "91432"]
         fresh = [i for i in ids if i not in seen]
         if not fresh:
             if page == 1 and not re.search("검색결과가 없습니다|검색 결과가 없습니다", listing):

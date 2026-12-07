@@ -21,7 +21,9 @@ jobs:
       url: ${{ steps.publish.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/refresh.py
+      - name: Recheck retailer inventory
+        if: github.event_name != 'push'
+        run: python3 scripts/refresh.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
