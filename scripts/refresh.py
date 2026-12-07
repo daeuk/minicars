@@ -2,6 +2,8 @@
 import html
 import json
 import re
+import shutil
+import tempfile
 import subprocess
 import time
 from datetime import datetime, timezone
@@ -23,7 +25,7 @@ WATCH = {
 }
 RULES = [
     ("RLC", r"\bRLC\b|레드\s*라인\s*클럽"),
-    ("프리미엄", r"프리미엄|premium|카\s*컬[처쳐]|블러바드"),
+    ("프리미엄", r"프리미엄|premium|카\s*컬[처쳐]|블러바드|boulevard"),
     ("실버", r"실버\s*시리즈|silver series"),
     ("메인라인", r"메인라인|베이직"),
     ("Kaido House", r"kaido\s*house|카이도\s*하우스"),
@@ -106,16 +108,143 @@ def collect(source, result):
                                checked=datetime.now(timezone.utc).isoformat()))
 
 
+
+def hot_wheels_line(name):
+    if re.search(r"실버", name):
+        return "실버"
+    if re.search(r"프리미엄|카\s*컬[처쳐]|블[러루]바드|팀\s*트랜스포트|불러바드", name):
+        return "프리미엄"
+    if re.search("메인라인|원카", name):
+        return "메인라인"
+    return None
+
+
+def confirmed_offer(shop, code, url, name, line, price, image, delivery):
+    if not price or not image.startswith("https://") or not line:
+        return None
+    data = fetch(image)
+    if data.startswith(b"\xff\xd8\xff"):
+        ext = "jpg"
+    elif data.startswith(b"\x89PNG"):
+        ext = "png"
+    elif data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        ext = "webp"
+    else:
+        return None
+    path = f"photos/{urlsplit(url).hostname.split('.')[1]}-{code}.{ext}"
+    (ROOT / path).write_bytes(data)
+    return dict(brand="Hot Wheels", shop=shop, name=name, price=int(price), image=path,
+                url=url, line=line, rare=tag(name, RARE), delivery=delivery,
+                checked=datetime.now(timezone.utc).isoformat())
+
+
+def kbg_offers():
+    base = "https://www.koreaboardgames.com"
+    seen = set()
+    for category in ("SC00331119", "SC00331122", "SC00331120"):
+        listing = fetch(f"{base}/product/1depth/list?dspCateFirst=FC00331118&dspCateSecond={category}").decode()
+        cards = re.findall(r'<a href="(/product/detail\?prdCd=(PD\w+))">(.*?)</a>', listing, re.S)
+        if not cards:
+            raise ValueError("상품 목록 확인 실패")
+        for href, code, card in cards:
+            if code in seen or 'class="btn_bag"' not in card:
+                continue
+            seen.add(code)
+            time.sleep(.35)
+            url = base + href
+            raw = fetch(url).decode()
+            if not re.search(r'let prdState\s*=\s*"01"', raw) or not re.search(r'let viewState\s*=\s*"01"', raw):
+                continue
+            title = re.search(r'<div class="prd_title">([^<]+)', raw)
+            photo = re.search(r'<img src\s*=\s*"([^"]+)" alt="메인이미지"', raw)
+            price = re.search(r'ENP_VAR.collect.dcPrice\s*=\s*(\d+)', raw)
+            if not price or not int(price[1]):
+                price = re.search(r'ENP_VAR.collect.price\s*=\s*(\d+)', raw)
+            if not (title and photo and price):
+                continue
+            name = html.unescape(title[1]).strip()
+            if "핫휠" not in name or re.search("예약|직구|구매대행", name):
+                continue
+            mode = "박스 세트" if "박스 세트" in name else "랜덤 발송" if re.search(r'<p>[^<]*랜덤[^<]*</p>', raw) or "랜덤" in name else "구성은 판매처 참고"
+            yield confirmed_offer("코리아보드게임즈", code, url, name, hot_wheels_line(name),
+                                  int(price[1]), html.unescape(photo[1]), mode)
+
+
+def yes24_offers():
+    base = "https://www.yes24.com"
+    ids = {"150026894", "155150428"}
+    query = quote("핫휠")
+    for page in range(1, 4):
+        listing = fetch(f"{base}/product/search?domain=ALL&query={query}&page={page}").decode("utf8", "replace")
+        links = re.findall(r'<a class="gd_name" href="/product/goods/(\d+)"[^>]*>(.*?)</a>', listing, re.S)
+        if not links:
+            break
+        for code, title in links:
+            if "예스24배송" in title and hot_wheels_line(title):
+                ids.add(code)
+    for code in sorted(ids):
+        time.sleep(.35)
+        url = f"{base}/product/goods/{code}"
+        raw = fetch(url).decode("utf8", "replace")
+        item = product(raw)
+        name = html.unescape(item.get("name", ""))
+        offer = item.get("offers", {})
+        if not ("[예스24배송]" in name and "핫휠" in name and "국내배송만 가능" in raw and
+                offer.get("availability", "").endswith("/InStock") and offer.get("priceCurrency") == "KRW"):
+            continue
+        photo = item.get("image", {})
+        photo = photo.get("url", "") if isinstance(photo, dict) else photo
+        mode = "박스 세트" if "박스 세트" in name else "랜덤 발송" if "랜덤" in name else "구성은 판매처 참고"
+        yield confirmed_offer("예스24", code, url, name, hot_wheels_line(name),
+                              offer.get("price"), photo, mode)
+
+
+
+def bunjang_offers():
+    chrome = shutil.which("google-chrome") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+    if not Path(chrome).is_file():
+        raise ValueError("상품 화면 확인용 Chrome 없음")
+    # Only domestic listings. Match the primary product image and its own purchase control.
+    listings = {"457077628": "Elite 64", "451844241": "Elite 64", "432551213": "Elite 64",
+                "407254741": "메인라인", "431538634": "프리미엄", "448335852": "메인라인"}
+    for code, line in listings.items():
+        url = f"https://m.bunjang.co.kr/products/{code}"
+        with tempfile.TemporaryDirectory() as profile:
+            raw = subprocess.check_output(
+                [chrome, "--headless", "--disable-gpu", "--no-first-run", "--lang=ko-KR",
+                 "--user-data-dir=" + profile, "--virtual-time-budget=12500", "--dump-dom", url],
+                stderr=subprocess.DEVNULL, timeout=50).decode("utf8", "replace")
+        buy = next((b for b in re.findall(r'<button\b[^>]*>', raw) if 'aria-label="구매하기"' in b), "")
+        if 'aria-disabled="false"' not in buy or "택배" not in raw or "해외구매대행" in raw.split("이 상품과 비슷해요")[0]:
+            continue
+        image = next((img for img in re.findall(r'<img\b[^>]+>', raw)
+                      if f"media.bunjang.co.kr/product/{code}_1_" in img and "1번째 이미지" in img), "")
+        photo = re.search(r' src="([^"]+)"', image)
+        name = re.search(r'alt="([^"]+) - 1번째 이미지"', image)
+        price = re.search(r'<span[^>]*>([\d,]+)원</span>', raw.partition(image)[2]) if image else None
+        if not (photo and name and price and "핫휠" in name[1]):
+            continue
+        yield confirmed_offer("번개장터", code, url, html.unescape(name[1]), line,
+                              int(price[1].replace(",", "")), html.unescape(photo[1]), "국내 개인 매물")
+
+
 def main():
     (ROOT / "photos").mkdir(exist_ok=True, parents=True)
     items, issues = [], []
     for source in SOURCES:
         try:
             collect(source, items)
-        except (subprocess.CalledProcessError, ValueError) as error:
+        except (subprocess.SubprocessError, ValueError) as error:
             print(source[1], str(error), flush=True)
             issues.append(source[1])
-    payload = dict(updated=datetime.now(timezone.utc).isoformat(), shops=[s[1] for s in SOURCES], issues=issues, items=items)
+    extra = {"코리아보드게임즈": kbg_offers, "예스24": yes24_offers, "번개장터": bunjang_offers}
+    for shop, offers in extra.items():
+        try:
+            items.extend(row for row in offers() if row)
+        except (subprocess.SubprocessError, ValueError) as error:
+            issues.append(shop)
+            print(shop, str(error), flush=True)
+    payload = dict(updated=datetime.now(timezone.utc).isoformat(), shops=[s[1] for s in SOURCES] + list(extra), issues=issues, items=items)
     target = ROOT / "inventory.json"
     temp = target.with_suffix(".tmp")
     temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf8")

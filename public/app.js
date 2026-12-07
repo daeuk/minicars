@@ -21,7 +21,7 @@ function render() {
     photo.loading = 'lazy';
     const link = element('a',item.shop + '에서 보기');
     link.href = item.url;
-    body.append(element('small',[item.brand,item.line,item.rare].filter(Boolean).join(' · ')),element('h2',item.name),element('strong',item.price.toLocaleString('ko-KR')+'원'),element('small','재고 확인 '+date(item.checked)),link);
+    body.append(element('small',[item.brand,item.line,item.rare,item.delivery].filter(Boolean).join(' · ')),element('h2',item.name),element('strong',item.price.toLocaleString('ko-KR')+'원'),element('small','재고 확인 '+date(item.checked)),link);
     const preview = document.createElement('a');
     preview.className = 'photo-link';
     preview.href = item.url;
