@@ -2,15 +2,6 @@ const $ = selector => document.querySelector(selector);
 const stamp = $('#stamp'), grid = $('#grid');
 const date = iso => new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'}).format(new Date(iso));
 let brand = '전체', items = [];
-function setView(view) {
-  grid.classList.toggle('thumbnails', view === 'thumbnail');
-  for (const button of document.querySelectorAll('[data-view]')) {
-    button.setAttribute('aria-pressed', String(button.dataset.view === view));
-  }
-}
-for (const button of document.querySelectorAll('[data-view]')) {
-  button.onclick = () => setView(button.dataset.view);
-}
 function element(tag, value) {
   const node = document.createElement(tag);
   node.textContent = value;
