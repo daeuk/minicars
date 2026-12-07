@@ -2,6 +2,15 @@ const $ = selector => document.querySelector(selector);
 const stamp = $('#stamp'), grid = $('#grid');
 const date = iso => new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeZone:'Asia/Seoul'}).format(new Date(iso));
 let brand = '전체', items = [];
+function setView(view) {
+  grid.classList.toggle('thumbnails', view === 'thumbnail');
+  for (const button of document.querySelectorAll('[data-view]')) {
+    button.setAttribute('aria-pressed', String(button.dataset.view === view));
+  }
+}
+for (const button of document.querySelectorAll('[data-view]')) {
+  button.onclick = () => setView(button.dataset.view);
+}
 function element(tag, value) {
   const node = document.createElement(tag);
   node.textContent = value;
@@ -21,7 +30,11 @@ function render() {
     const link = element('a',item.shop + '에서 보기');
     link.href = item.url;
     body.append(element('small',[item.brand,item.line,item.rare].filter(Boolean).join(' · ')),element('h2',item.name),element('strong',item.price.toLocaleString('ko-KR')+'원'),element('small','재고 확인 '+date(item.checked)),link);
-    card.append(photo,body);
+    const preview = document.createElement('a');
+    preview.className = 'photo-link';
+    preview.href = item.url;
+    preview.append(photo);
+    card.append(preview,body);
     grid.append(card);
   }
   if (!selected.length) grid.append(element('p','현재 표시할 재고가 없습니다.'));
