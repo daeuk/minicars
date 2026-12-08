@@ -66,9 +66,9 @@ def collect(source, result):
     for page in range(1, 4):
         listing = fetch(f"{base}/product/search.html?keyword={quote(keyword)}&page={page}").decode("utf8", "replace")
         ids = list(dict.fromkeys(re.findall(r'anchorBoxId_(\d+)', listing)))
-        if page == 1 and not ids and brand == "POP RACE":
+        if page == 1 and shop == "카자몰":
             # The retailer also publishes stable detail pages for these models.
-            ids = ["152761", "152760", "153034", "91432"]
+            ids = list(dict.fromkeys(ids + ["152761", "152760", "153034", "91432"]))
         if page == 1:
             ids = list(dict.fromkeys(WATCH.get(shop, []) + ids))
         fresh = [i for i in ids if i not in seen]
@@ -119,7 +119,7 @@ def hot_wheels_line(name):
     return None
 
 
-def confirmed_offer(shop, code, url, name, line, price, image, delivery):
+def confirmed_offer(shop, code, url, name, line, price, image, delivery, brand="Hot Wheels"):
     if not price or not image.startswith("https://") or not line:
         return None
     data = fetch(image)
@@ -133,7 +133,7 @@ def confirmed_offer(shop, code, url, name, line, price, image, delivery):
         return None
     path = f"photos/{urlsplit(url).hostname.split('.')[1]}-{code}.{ext}"
     (ROOT / path).write_bytes(data)
-    return dict(brand="Hot Wheels", shop=shop, name=name, price=int(price), image=path,
+    return dict(brand=brand, shop=shop, name=name, price=int(price), image=path,
                 url=url, line=line, rare=tag(name, RARE), delivery=delivery,
                 checked=datetime.now(timezone.utc).isoformat())
 
@@ -200,6 +200,20 @@ def yes24_offers():
 
 
 
+def rendered_page(chrome, url):
+    with tempfile.TemporaryDirectory() as profile:
+        return subprocess.check_output(
+            [chrome, "--headless", "--disable-gpu", "--no-first-run", "--lang=ko-KR",
+             "--user-data-dir=" + profile, "--virtual-time-budget=12500", "--dump-dom", url],
+            stderr=subprocess.DEVNULL, timeout=50).decode("utf8", "replace")
+
+
+def single_pop_model(name):
+    if re.search(r"삽니다|구합니다|구매합니다|구매글|일괄|택포문의", name):
+        return False
+    return not re.search(r"타막웍스|미니지티|카이도하우스|핫휠|토미카", name, re.I)
+
+
 def bunjang_offers():
     chrome = shutil.which("google-chrome") or "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
     if not Path(chrome).is_file():
@@ -207,13 +221,19 @@ def bunjang_offers():
     # Only domestic listings. Match the primary product image and its own purchase control.
     listings = {"457077628": "Elite 64", "451844241": "Elite 64", "432551213": "Elite 64",
                 "407254741": "메인라인", "431538634": "프리미엄", "448335852": "메인라인"}
+    pop_ids = {"431628627", "438142674", "447521322", "445920293", "455574198"}
+    listing = rendered_page(chrome, "https://m.bunjang.co.kr/keywords/" + quote("팝레이스"))
+    links = re.findall(r'<a[^>]+href="/products/(\d+)[^"]*"[^>]*>(.*?)</a>', listing, re.S)
+    for code, card in links:
+        title = re.sub(r"<[^>]+>", " ", card)
+        if re.search(r"(?:원\s+)(?:미개봉\s*)?[\[(]?\s*(?:팝\s*레이스|pop\s*race)", title, re.I):
+            pop_ids.add(code)
+        if len(pop_ids) >= 18:
+            break
+    listings.update({code: "라인 미표기" for code in sorted(pop_ids)})
     for code, line in listings.items():
         url = f"https://m.bunjang.co.kr/products/{code}"
-        with tempfile.TemporaryDirectory() as profile:
-            raw = subprocess.check_output(
-                [chrome, "--headless", "--disable-gpu", "--no-first-run", "--lang=ko-KR",
-                 "--user-data-dir=" + profile, "--virtual-time-budget=12500", "--dump-dom", url],
-                stderr=subprocess.DEVNULL, timeout=50).decode("utf8", "replace")
+        raw = rendered_page(chrome, url)
         buy = next((b for b in re.findall(r'<button\b[^>]*>', raw) if 'aria-label="구매하기"' in b), "")
         if 'aria-disabled="false"' not in buy or "택배" not in raw or "해외구매대행" in raw.split("이 상품과 비슷해요")[0]:
             continue
@@ -222,10 +242,14 @@ def bunjang_offers():
         photo = re.search(r' src="([^"]+)"', image)
         name = re.search(r'alt="([^"]+) - 1번째 이미지"', image)
         price = re.search(r'<span[^>]*>([\d,]+)원</span>', raw.partition(image)[2]) if image else None
-        if not (photo and name and price and "핫휠" in name[1]):
+        brand = "POP RACE" if code in pop_ids else "Hot Wheels"
+        identity = r"팝\s*레이스|pop\s*race" if code in pop_ids else "핫휠"
+        if not (photo and name and price and re.search(identity, name[1], re.I)):
+            continue
+        if brand == "POP RACE" and not single_pop_model(name[1]):
             continue
         yield confirmed_offer("번개장터", code, url, html.unescape(name[1]), line,
-                              int(price[1].replace(",", "")), html.unescape(photo[1]), "국내 개인 매물")
+                              int(price[1].replace(",", "")), html.unescape(photo[1]), "국내 개인 매물", brand)
 
 
 def main():

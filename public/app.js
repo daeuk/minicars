@@ -7,9 +7,42 @@ function element(tag, value) {
   node.textContent = value;
   return node;
 }
+function classify(item) {
+  if (item.line !== '라인 미표기') return item.line;
+  const name = item.name;
+  if (item.brand === 'Hot Wheels' && ['TH','STH'].includes(item.rare)) return '메인라인';
+  if (item.brand === 'MINI GT') {
+    if (/(^|[^0-9])007([^0-9]|$)|제임스 본드/i.test(name)) return '007 컬렉션';
+    if (/미니지티\(\d+|MGT\d+/i.test(name)) return 'MINI GT 넘버 시리즈';
+  }
+  if (item.brand === 'POP RACE') {
+    if (/다크\s*크롬\s*시리즈|dark chrome series/i.test(name)) return '다크크롬 시리즈';
+    if (/x\s*(이노\s*64|inno\s*64)/i.test(name)) return 'INNO64 협업';
+    if (/bape|베이프/i.test(name)) return 'BAPE 협업';
+    if (/xcartoys/i.test(name)) return 'XCARTOYS 협업';
+    if (/PR64[- ]?\d+/i.test(name)) return 'PR64 넘버 시리즈';
+  }
+  return item.line;
+}
+function populateFilters() {
+  const scope = items.filter(item => brand === '전체' || item.brand === brand);
+  for (const [id,field,label] of [['line','line','전체 라인'],['rare','rare','전체 희귀판']]) {
+    const select = $('#'+id);
+    select.replaceChildren(new Option(label,''));
+    const values = [...new Set(scope.map(item => item[field]).filter(Boolean))];
+    const order = ['메인라인','실버','프리미엄','Elite 64','RLC','TH','STH','체이스'];
+    const rank = value => order.includes(value) ? order.indexOf(value) : 99;
+    values.sort((a,b)=>rank(a)-rank(b)||a.localeCompare(b,'ko'));
+    for (const value of values) {
+      const count = scope.filter(item => item[field] === value).length;
+      select.add(new Option(value+' ('+count+'건)',value));
+    }
+    select.disabled = !values.length;
+  }
+}
 function render() {
   const shop = $('#shop').value;
-  const selected = items.filter(item => (brand === '전체' || item.brand === brand) && (!shop || item.shop === shop));
+  const selected = items.filter(item => (brand === '전체' || item.brand === brand) && (!shop || item.shop === shop) && (!$('#line').value || item.line === $('#line').value) && (!$('#rare').value || item.rare === $('#rare').value));
   const order = $('#sort').value;
   selected.sort((a,b) => order === 'brand' ? a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name,'ko') : order === 'low' ? a.price-b.price : b.price-a.price);
   $('#count').textContent = '확인된 재고 ' + selected.length + '건';
@@ -37,17 +70,20 @@ async function start() {
   if (!response.ok) throw new Error();
   const data = await response.json();
   const expired = Date.now() - Date.parse(data.updated) > 8*86400000;
-  items = expired ? [] : data.items;
+  items = expired ? [] : data.items.map(item => ({...item, line: classify(item), rare: item.rare || (/한정판|limited edition/i.test(item.name) ? "한정판 표기" : null)}));
   stamp.textContent = '최근 조사 '+date(data.updated)+' · '+data.shops.join(', ')+(expired?' · 갱신 지연으로 상품 표시를 중지했습니다.':'')+(data.issues.length?' · 일부 조회 실패: '+data.issues.join(', '):'');
   for (const label of ['전체','MINI GT','POP RACE','Hot Wheels']) {
     const button = element('button',label);
-    button.onclick = () => {brand=label;render()};
+    button.onclick = () => {brand=label;populateFilters();render()};
     $('nav').append(button);
   }
   for (const shop of data.shops) {
     const count = items.filter(item => item.shop === shop).length;
     $('#shop').add(new Option(shop + ' (' + count + '건)', shop));
   }
+  populateFilters();
+  $('#line').onchange = render;
+  $('#rare').onchange = render;
   $('#shop').onchange = render;
   $('#sort').onchange = render;
   render();
