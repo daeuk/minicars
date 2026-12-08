@@ -20,13 +20,19 @@ jobs:
       incomplete: ${{ steps.check.outputs.incomplete }}
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s tests
       - name: Recheck retailer inventory
         if: github.event_name != 'push'
         run: python3 scripts/refresh.py
+      - run: python3 scripts/operations.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: operations
+          path: build/reports
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: build/site
       - id: check
         run: |
           python3 -c "import json; print('incomplete=' + str(bool(json.load(open('public/inventory.json'))['issues'])).lower())" >> "$GITHUB_OUTPUT"

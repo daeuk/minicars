@@ -260,8 +260,12 @@ def bunjang_offers():
 
 def main():
     (ROOT / "photos").mkdir(exist_ok=True, parents=True)
+    reviews = json.loads((ROOT.parent / "ops/reviews.json").read_text())
+    paused = {shop for shop, decision in reviews["sources"].items() if decision.get("status") == "paused"}
     items, issues = [], []
     for source in SOURCES:
+        if source[1] in paused:
+            continue
         try:
             collect(source, items)
         except (subprocess.SubprocessError, ValueError) as error:
@@ -271,6 +275,8 @@ def main():
     for shop in more_shops.NAMES:
         extra[shop] = lambda shop=shop: more_shops.scan(shop, fetch, confirmed_offer, lambda n: tag(n, RULES) or "라인 미표기")
     for shop, offers in extra.items():
+        if shop in paused:
+            continue
         try:
             items.extend(row for row in offers() if row)
         except (subprocess.SubprocessError, ValueError) as error:

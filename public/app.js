@@ -49,7 +49,7 @@ function render() {
   grid.replaceChildren();
   for (const item of selected) {
     const card = document.createElement('article'), photo = document.createElement('img'), body = document.createElement('div');
-    photo.src = item.image;
+    if (item.image) photo.src = item.image;
     photo.alt = item.name;
     photo.loading = 'lazy';
     const link = element('a',item.shop + '에서 보기');
@@ -59,7 +59,8 @@ function render() {
     preview.className = 'photo-link';
     preview.href = item.url;
     preview.append(photo);
-    card.append(preview,body);
+    if (item.image) card.append(preview);
+    card.append(body);
     grid.append(card);
   }
   if (!selected.length) grid.append(element('p','현재 표시할 재고가 없습니다.'));
