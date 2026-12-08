@@ -8,7 +8,8 @@
     "디디토이",
     "코리아보드게임즈",
     "예스24",
-    "번개장터"
+    "번개장터",
+    "손오공몰"
   ],
   "issues": [],
   "items": [
@@ -2010,6 +2011,72 @@
       "rare": null,
       "delivery": "국내 개인 매물",
       "checked": "2026-12-08T00:21:49.127439+00:00"
+    },
+    {
+      "brand": "POP RACE",
+      "shop": "손오공몰",
+      "name": "[팝레이스] RWB 997 로스만",
+      "price": 19200,
+      "image": "photos/50mall-21390.jpg",
+      "url": "https://50mall.co.kr/product/detail.html?product_no=21390",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-08T00:36:00.781016+00:00"
+    },
+    {
+      "brand": "POP RACE",
+      "shop": "손오공몰",
+      "name": "[팝레이스] 애스턴 마틴 DBX",
+      "price": 19200,
+      "image": "photos/50mall-21383.jpg",
+      "url": "https://50mall.co.kr/product/detail.html?product_no=21383",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-08T00:36:01.651004+00:00"
+    },
+    {
+      "brand": "POP RACE",
+      "shop": "손오공몰",
+      "name": "[팝레이스] 폭스바겐 골프 GTI MKII",
+      "price": 19200,
+      "image": "photos/50mall-21376.jpg",
+      "url": "https://50mall.co.kr/product/detail.html?product_no=21376",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-08T00:36:02.648212+00:00"
+    },
+    {
+      "brand": "POP RACE",
+      "shop": "손오공몰",
+      "name": "[팝레이스] RWB 997 (노팅힐)",
+      "price": 16800,
+      "image": "photos/50mall-21375.jpg",
+      "url": "https://50mall.co.kr/product/detail.html?product_no=21375",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-08T00:36:03.526474+00:00"
+    },
+    {
+      "brand": "POP RACE",
+      "shop": "손오공몰",
+      "name": "팝레이스 폭스바겐 골프 GTI MKII (WRC 1986)",
+      "price": 17600,
+      "image": "photos/50mall-18894.jpg",
+      "url": "https://50mall.co.kr/product/detail.html?product_no=18894",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-08T00:36:04.585197+00:00"
+    },
+    {
+      "brand": "POP RACE",
+      "shop": "손오공몰",
+      "name": "팝레이스 혼다 시빅 타입 R FL5 (레드)",
+      "price": 17500,
+      "image": "photos/50mall-18892.jpg",
+      "url": "https://50mall.co.kr/product/detail.html?product_no=18892",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-08T00:36:05.477472+00:00"
     }
   ]
 }

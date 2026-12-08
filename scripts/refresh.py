@@ -15,6 +15,7 @@ SOURCES = [
     ("MINI GT", "다캐64", "https://dacae64.shop", "미니지티", r"미니\s*(지티|gt)|mini\s*gt"),
     ("MINI GT", "카라운드몰", "https://caroundmall.co.kr", "미니지티", r"미니\s*(지티|gt)|mini\s*gt"),
     ("MINI GT", "오토모듬", "https://automodeum.com", "미니지티", r"미니\s*(지티|gt)|mini\s*gt"),
+    ("POP RACE", "손오공몰", "https://50mall.co.kr", "팝레이스", r"팝\s*레이스|pop\s*race"),
     ("POP RACE", "카자몰", "https://cazamall.co.kr", "팝레이스", r"팝\s*레이스|pop\s*race"),
     ("Hot Wheels", "디디토이", "https://ddtoy.co.kr", "핫휠", r"핫\s*휠|hot\s*wheels"),
 ]
@@ -64,7 +65,9 @@ def collect(source, result):
     brand, shop, base, keyword, pattern = source
     seen = set()
     for page in range(1, 4):
-        listing = fetch(f"{base}/product/search.html?keyword={quote(keyword)}&page={page}").decode("utf8", "replace")
+        url = (f"{base}/product/list.html?cate_no=958&page={page}" if shop == "손오공몰"
+               else f"{base}/product/search.html?keyword={quote(keyword)}&page={page}")
+        listing = fetch(url).decode("utf8", "replace")
         ids = list(dict.fromkeys(re.findall(r'anchorBoxId_(\d+)', listing)))
         if page == 1 and shop == "카자몰":
             # The retailer also publishes stable detail pages for these models.
