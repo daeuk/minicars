@@ -41,6 +41,7 @@ function populateFilters() {
   }
 }
 function render() {
+  renderWatch();
   const shop = $('#shop').value;
   const selected = items.filter(item => (brand === '전체' || item.brand === brand) && (!shop || item.shop === shop) && (!$('#line').value || item.line === $('#line').value) && (!$('#rare').value || item.rare === $('#rare').value));
   const order = $('#sort').value;
@@ -60,6 +61,7 @@ function render() {
     preview.href = item.url;
     preview.append(photo);
     if (item.image) card.append(preview);
+    if (item.model) body.append(watchButton(item));
     card.append(body);
     grid.append(card);
   }
@@ -70,7 +72,18 @@ async function start() {
   const response = await fetch('inventory.json',{cache:'no-cache'});
   if (!response.ok) throw new Error();
   const data = await response.json();
+  readWatch();
+  try {
+    const history = await fetch('history.json',{cache:'no-cache'});
+    if (!history.ok) throw new Error();
+    const records = await history.json();
+    if (records.at(-1)?.updated !== data.updated) throw new Error();
+    frames = records;
+  } catch { $('#watch-status').textContent = '주간 이력을 불러올 수 없습니다.'; }
   const expired = Date.now() - Date.parse(data.updated) > 8*86400000;
+  stale = expired;
+  viewingWatch = Object.keys(saved).length > 0;
+  $('#watch-toggle').onclick = () => {viewingWatch = !viewingWatch; renderWatch()};
   items = expired ? [] : data.items.map(item => ({...item, line: classify(item), rare: item.rare || (/한정판|limited edition/i.test(item.name) ? "한정판 표기" : null)}));
   stamp.textContent = '최근 조사 '+date(data.updated)+' · '+data.shops.join(', ')+(expired?' · 갱신 지연으로 상품 표시를 중지했습니다.':'')+(data.issues.length?' · 일부 조회 실패: '+data.issues.join(', '):'');
   for (const label of ['전체','MINI GT','POP RACE','Hot Wheels']) {

@@ -64,7 +64,7 @@ def product(raw):
     return {}
 
 
-def collect(source, result):
+def collect(source, result, sold_out):
     brand, shop, base, keyword, pattern = source
     seen = set()
     for page in range(1, 4):
@@ -94,6 +94,8 @@ def collect(source, result):
             offer = node.get("offers", {})
             if not re.search(pattern, name, re.I) or re.search(r"예약|입고\s*예정|pre.?order|구매대행|랜덤\s*박스", name, re.I):
                 continue
+            if isinstance(offer, dict) and offer.get("availability", "").endswith("/OutOfStock"):
+                sold_out[url] = shop
             if not isinstance(offer, dict) or offer.get("availability", "").split("/")[-1] != "InStock":
                 continue
             if offer.get("priceCurrency") != "KRW" or not str(offer.get("price", "")).isdigit() or int(offer["price"]) <= 0:
@@ -262,12 +264,12 @@ def main():
     (ROOT / "photos").mkdir(exist_ok=True, parents=True)
     reviews = json.loads((ROOT.parent / "ops/reviews.json").read_text())
     paused = {shop for shop, decision in reviews["sources"].items() if decision.get("status") == "paused"}
-    items, issues = [], []
+    items, issues, sold_out = [], [], {}
     for source in SOURCES:
         if source[1] in paused:
             continue
         try:
-            collect(source, items)
+            collect(source, items, sold_out)
         except (subprocess.SubprocessError, ValueError) as error:
             print(source[1], str(error), flush=True)
             issues.append(source[1])
@@ -282,7 +284,7 @@ def main():
         except (subprocess.SubprocessError, ValueError) as error:
             issues.append(shop)
             print(shop, str(error), flush=True)
-    payload = dict(updated=datetime.now(timezone.utc).isoformat(), shops=list(dict.fromkeys([s[1] for s in SOURCES] + list(extra))), issues=issues, items=items)
+    payload = dict(updated=datetime.now(timezone.utc).isoformat(), shops=list(dict.fromkeys([s[1] for s in SOURCES] + list(extra))), issues=issues, items=items, sold_out=sold_out)
     target = ROOT / "inventory.json"
     temp = target.with_suffix(".tmp")
     temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf8")

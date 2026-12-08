@@ -15,7 +15,7 @@ class ReleaseTest(unittest.TestCase):
             root = Path(tmp)
             public = root / "public"
             public.mkdir()
-            for name in ("app.js", "index.html", "style.css"):
+            for name in ("app.js", "index.html", "style.css", "watch.js"):
                 (public / name).touch()
             (root / "ops").mkdir()
             (root / "ops/business.json").write_text(json.dumps(dict(pageviews=10000, page_rpm=1000, monthly_cost=30000)))
@@ -25,7 +25,7 @@ class ReleaseTest(unittest.TestCase):
             url = "https://example.com/car"
             now = datetime.now(timezone.utc)
             item = dict(name="자동차", price=100, shop="매장", url=url, image=image.name, checked=now.isoformat())
-            (public / "inventory.json").write_text(json.dumps(dict(items=[item], shops=["매장"], issues=[])))
+            (public / "inventory.json").write_text(json.dumps(dict(updated=now.isoformat(), items=[item], shops=["매장"], issues=[])))
             review = dict(photos={}, sources={})
             def run(name):
                 (root / "ops/reviews.json").write_text(json.dumps(review))

@@ -21,8 +21,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest discover -s tests
+      - name: Read published observation history
+        id: history
+        run: |
+          code=$(curl -sS --max-time 60 -o "$RUNNER_TEMP/history.json" -w '%{http_code}' "https://daeuk.github.io/minicars/history.json?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT")
+          case "$code" in
+            200) mv "$RUNNER_TEMP/history.json" prior-history.json ;;
+            404) echo '[]' > prior-history.json ;;
+            *) echo "History HTTP $code"; exit 1 ;;
+          esac
+          python3 -c "import json; from datetime import datetime as D; h=json.load(open('prior-history.json')); u=json.load(open('public/inventory.json'))['updated']; print('refresh='+str(bool(h) and D.fromisoformat(h[-1]['updated']) > D.fromisoformat(u)).lower())" >> "$GITHUB_OUTPUT"
       - name: Recheck retailer inventory
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || steps.history.outputs.refresh == 'true'
         run: python3 scripts/refresh.py
       - run: python3 scripts/operations.py
       - uses: actions/upload-artifact@v4

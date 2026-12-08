@@ -1,5 +1,6 @@
 """Prepare a reviewed Pages release and operational work queues."""
 from search_pages import publish
+from watch_history import update_history
 
 import csv
 import hashlib
@@ -55,7 +56,7 @@ def build(root, out, now):
     site, report = out / "site", out / "reports"
     (site / "photos").mkdir(parents=True)
     report.mkdir()
-    for name in ("index.html", "style.css", "app.js"):
+    for name in ("index.html", "style.css", "app.js", "watch.js"):
         shutil.copy(public / name, site / name)
 
     tasks = []
@@ -110,6 +111,8 @@ def build(root, out, now):
     publish(site, rows)
     inventory["items"] = rows
     inventory["shops"] = [s for s in inventory["shops"] if controls["sources"].get(s, {}).get("status") != "paused"]
+    prior = root / "prior-history.json"
+    update_history(site, inventory, prior if prior.exists() else root / "build/site/history.json")
     (site / "inventory.json").write_text(json.dumps(inventory, ensure_ascii=False))
     task(TEAMS[4], "Pages", "빌드 완료", f"게시 {len(rows)}건 / 승인 사진 {sum(bool(r['image']) for r in rows)}건")
     with (report / "teams.csv").open("w", encoding="utf-8-sig", newline="") as f:
