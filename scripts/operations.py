@@ -55,7 +55,6 @@ def build(root, out, now):
     report.mkdir()
     for name in ("index.html", "style.css", "app.js"):
         shutil.copy(public / name, site / name)
-    partners = read(root / "ops/partners.json")
 
     tasks = []
     def task(team, subject, state, action, evidence=""):
@@ -104,13 +103,6 @@ def build(root, out, now):
         evidence = next((r["url"] for r in rows if r["shop"] == shop), "")
         task(TEAMS[0], shop, "중지" if state == "paused" else "조회 실패" if shop in inventory["issues"] else f"{counts[shop]}건", "판매 원문·가격·확인일 대조", evidence)
         task(TEAMS[2], shop, state, "자동 수집·사실정보 재표시 조건 검토 및 사진 이용 범위 별도 확인", record.get("evidence") or evidence)
-        if counts[shop] and state != "paused" and shop not in {"중고나라", "헬로마켓", "번개장터", "후루츠패밀리"}:
-            lead = partners.get(shop, {})
-            stage = lead.get("stage", "후보")
-            if stage not in {"후보", "제안 준비", "협의 중", "시험 운영", "계약", "종료"}:
-                raise ValueError(f"영업 단계 확인 필요 {shop}")
-            action = lead.get("next_action", "추천 수수료율·구매 귀속 기간·취소 차감·현금 정산 가능 여부 조사")
-            task(TEAMS[5], shop, stage, action, evidence)
     task(TEAMS[5], "광고 수익", "조사", "광고 게재 가능 여부, 월 페이지뷰, 실측 페이지 RPM을 검증", "https://support.google.com/adsense/answer/112030?hl=ko")
     task(TEAMS[5], "서버 운영비", "조사", "서버·도메인·전송량·백업·재고 수집·운영 인건비의 월 견적을 갱신", "https://aws.amazon.com/lightsail/pricing/")
     inventory["items"] = rows
@@ -126,28 +118,24 @@ def build(root, out, now):
     for key, value in model.items():
         if type(value) not in (int, float) or value < 0:
             raise ValueError(f"사업 가정 확인 필요 {key}")
-    if model["conversion"] > 1 or model["commission"] > 1:
-        raise ValueError("전환율과 수수료율은 0에서 1 사이")
-    referral = model["clicks"] * model["conversion"] * model["order_value"] * model["commission"]
     views = model.get("pageviews", 0)
     rpm = model.get("page_rpm", 0)
     ads = views * rpm / 1000
-    fees = model["partners"] * model["monthly_fee"]
     cost = model["monthly_cost"] + sum(model.get(k, 0) for k in ("server", "traffic_backup", "domain", "collection", "labor"))
-    per_view = (ads + referral) / views if views else 0
-    threshold = 0 if fees >= cost else math.ceil((cost - fees) / per_view) if per_view else None
+    profit = ads - cost
+    roi = 100 * profit / cost if cost else None
+    threshold = math.ceil(cost * 1000 / rpm) if cost and rpm else (None if cost else 0)
+    roi_text = f"{roi:.1f}%" if roi is not None else "산출 불가"
     notes = (root / "ops/business-research.md")
     research = notes.read_text() if notes.exists() else ""
     result = (f"\n\n## 월간 가정 계산\n\n월 {views:,} PV에서 광고 {ads:,.0f}원, "
-              f"판매 수수료 {referral:,.0f}원, 제휴 고정료 {fees:,.0f}원, 비용 {cost:,.0f}원, "
-              f"예상 손익 {ads+referral+fees-cost:,.0f}원. "
-              f"현재 클릭·전환 비율과 고정비가 유지될 때 손익분기 월 PV는 {threshold if threshold is not None else '산출 불가'}.\n")
+              f"운영비 {cost:,.0f}원, 예상 손익 {profit:,.0f}원. "
+              f"운영비 대비 수익률 {roi_text}. 손익분기 월 PV는 {threshold if threshold is not None else '산출 불가'}.\n")
     (report / "business-model.md").write_text(research + result)
     summary = dict(generated=now.isoformat(), shops=len(inventory["shops"]), offers=len(rows),
                    photos=sum(bool(r["image"]) for r in rows), shared_image_hashes=sum(n > 1 for k,n in hashes.items() if k),
-                   issues=inventory["issues"], monthly_scenario_krw=dict(referral=referral,
-                   ads=ads, operating_cost=cost, breakeven_pageviews=threshold, partner_fees=fees,
-                   contribution=ads+referral+fees-cost))
+                   issues=inventory["issues"], monthly_scenario_krw=dict(ads=ads, operating_cost=cost,
+                   breakeven_pageviews=threshold, roi_percent=roi, contribution=profit))
     (report / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
     return summary
 

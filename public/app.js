@@ -90,3 +90,22 @@ async function start() {
   render();
 }
 start().catch(()=>{stamp.textContent='재고 정보를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.';});
+
+function mountDisplayAd() {
+  const area = document.getElementById('display-ad');
+  const {client, slot} = area.dataset;
+  if (!/^ca-pub-[0-9]{16}$/.test(client) || !/^[0-9]{10}$/.test(slot)) return;
+  const ad = document.createElement('ins');
+  ad.className = 'adsbygoogle';
+  ad.style.display = 'block';
+  Object.assign(ad.dataset, {adClient: client, adSlot: slot, adFormat: 'auto', fullWidthResponsive: 'true'});
+  area.querySelector('small').textContent = '광고';
+  area.append(ad);
+  const script = document.createElement('script');
+  script.async = true;
+  script.crossOrigin = 'anonymous';
+  script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + client;
+  document.head.append(script);
+  (window.adsbygoogle = window.adsbygoogle || []).push({});
+}
+mountDisplayAd();

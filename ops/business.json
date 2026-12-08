@@ -1,12 +1,6 @@
 {
   "pageviews": 10000,
   "page_rpm": 1000,
-  "clicks": 1000,
-  "conversion": 0.02,
-  "order_value": 25000,
-  "commission": 0.03,
-  "partners": 0,
-  "monthly_fee": 0,
   "server": 10000,
   "traffic_backup": 3000,
   "domain": 2000,

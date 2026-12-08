@@ -18,8 +18,7 @@ class ReleaseTest(unittest.TestCase):
             for name in ("app.js", "index.html", "style.css"):
                 (public / name).touch()
             (root / "ops").mkdir()
-            (root / "ops/business.json").write_text(json.dumps(dict(clicks=10, conversion=.1, order_value=100,
-                commission=.1, partners=2, monthly_fee=10, monthly_cost=5)))
+            (root / "ops/business.json").write_text(json.dumps(dict(pageviews=10000, page_rpm=1000, monthly_cost=30000)))
             (root / "ops/partners.json").write_text("{}")
             image = public / "car.jpg"
             image.write_bytes(b"\xff\xd8\xffsample\xff\xd9")
@@ -36,7 +35,9 @@ class ReleaseTest(unittest.TestCase):
                 evidence="permission-1", sha256=image_info(image)[1])
             summary = run("approved")
             self.assertEqual(summary["photos"], 1)
-            self.assertEqual(summary["monthly_scenario_krw"]["contribution"], 25)
+            self.assertEqual(summary["monthly_scenario_krw"]["contribution"], -20000)
+            self.assertEqual(summary["monthly_scenario_krw"]["breakeven_pageviews"], 30000)
+            self.assertAlmostEqual(summary["monthly_scenario_krw"]["roi_percent"], -200/3)
             image.write_bytes(b"\xff\xd8\xffchanged\xff\xd9")
             self.assertEqual(run("changed")["photos"], 0)
             review["sources"]["매장"] = {"status":"paused"}
