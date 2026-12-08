@@ -1,4 +1,5 @@
 """Build a fresh snapshot from publicly listed Korean retailer offers."""
+import more_shops
 import html
 import json
 import re
@@ -267,13 +268,15 @@ def main():
             print(source[1], str(error), flush=True)
             issues.append(source[1])
     extra = {"코리아보드게임즈": kbg_offers, "예스24": yes24_offers, "번개장터": bunjang_offers}
+    for shop in more_shops.NAMES:
+        extra[shop] = lambda shop=shop: more_shops.scan(shop, fetch, confirmed_offer, lambda n: tag(n, RULES) or "라인 미표기")
     for shop, offers in extra.items():
         try:
             items.extend(row for row in offers() if row)
         except (subprocess.SubprocessError, ValueError) as error:
             issues.append(shop)
             print(shop, str(error), flush=True)
-    payload = dict(updated=datetime.now(timezone.utc).isoformat(), shops=[s[1] for s in SOURCES] + list(extra), issues=issues, items=items)
+    payload = dict(updated=datetime.now(timezone.utc).isoformat(), shops=list(dict.fromkeys([s[1] for s in SOURCES] + list(extra))), issues=issues, items=items)
     target = ROOT / "inventory.json"
     temp = target.with_suffix(".tmp")
     temp.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf8")
