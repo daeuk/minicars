@@ -9,7 +9,9 @@
     "코리아보드게임즈",
     "예스24",
     "번개장터",
-    "손오공몰"
+    "손오공몰",
+    "토이멀티샵",
+    "토이마루"
   ],
   "issues": [],
   "items": [
@@ -2077,6 +2079,94 @@
       "line": "라인 미표기",
       "rare": null,
       "checked": "2026-12-08T00:36:05.477472+00:00"
+    },
+    {
+      "brand": "Hot Wheels",
+      "shop": "토이멀티샵",
+      "name": "핫휠 카컬쳐 제이레노 람보르기니 카운택 LP 5000 QV 람보르기니 쿤타치 미니카 수집 장난감",
+      "price": 24900,
+      "image": "photos/toymshop-6670.jpg",
+      "url": "https://toymshop.com/product/detail.html?product_no=6670",
+      "line": "프리미엄",
+      "rare": null,
+      "checked": "2026-12-08T04:48:13.824477+00:00"
+    },
+    {
+      "brand": "Hot Wheels",
+      "shop": "토이멀티샵",
+      "name": "핫휠 카컬쳐 제이레노 개러지 제이레노 탱크카 차고시리즈 미니카 수집 장난감",
+      "price": 12900,
+      "image": "photos/toymshop-6669.jpg",
+      "url": "https://toymshop.com/product/detail.html?product_no=6669",
+      "line": "프리미엄",
+      "rare": null,
+      "checked": "2026-12-08T04:48:14.715715+00:00"
+    },
+    {
+      "brand": "Hot Wheels",
+      "shop": "토이멀티샵",
+      "name": "핫휠 카컬쳐 제이레노 개러지 66 쉐보레 콜베이 엔코 스팅어 차고시리즈 미니카 수집 장난감",
+      "price": 12900,
+      "image": "photos/toymshop-6668.jpg",
+      "url": "https://toymshop.com/product/detail.html?product_no=6668",
+      "line": "프리미엄",
+      "rare": null,
+      "checked": "2026-12-08T04:48:15.628921+00:00"
+    },
+    {
+      "brand": "Hot Wheels",
+      "shop": "토이멀티샵",
+      "name": "핫휠 카컬쳐 제이레노 개러지 컴플리트 맥라렌 F1 차고시리즈 미니카 수집 장난감",
+      "price": 22900,
+      "image": "photos/toymshop-6667.jpg",
+      "url": "https://toymshop.com/product/detail.html?product_no=6667",
+      "line": "프리미엄",
+      "rare": null,
+      "checked": "2026-12-08T04:48:16.618919+00:00"
+    },
+    {
+      "brand": "Hot Wheels",
+      "shop": "토이멀티샵",
+      "name": "핫휠 카컬쳐 제이레노 개러지 컴플리트 메르세데스 벤츠 300 SL 차고시리즈 미니카 수집 장난감",
+      "price": 16900,
+      "image": "photos/toymshop-6666.jpg",
+      "url": "https://toymshop.com/product/detail.html?product_no=6666",
+      "line": "프리미엄",
+      "rare": null,
+      "checked": "2026-12-08T04:48:17.714389+00:00"
+    },
+    {
+      "brand": "Hot Wheels",
+      "shop": "토이마루",
+      "name": "핫휠 [ 슈퍼 마리오 ]  마리오 카트 글라이더 시리즈 전 5종세트",
+      "price": 69000,
+      "image": "photos/toymaru-50279.jpg",
+      "url": "https://toymaru.com/product/detail.html?product_no=50279",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-08T04:48:20.081895+00:00"
+    },
+    {
+      "brand": "Hot Wheels",
+      "shop": "토이마루",
+      "name": "핫휠 [ 슈퍼마리오 ] 마리오 카트 글라이더  단품 4. 동킹콩 B-대쉬",
+      "price": 14000,
+      "image": "photos/toymaru-31150.jpg",
+      "url": "https://toymaru.com/product/detail.html?product_no=31150",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-08T04:48:20.948085+00:00"
+    },
+    {
+      "brand": "Hot Wheels",
+      "shop": "토이마루",
+      "name": "핫휠 미니카시리즈 디즈니 정글북",
+      "price": 10000,
+      "image": "photos/toymaru-27699.jpg",
+      "url": "https://toymaru.com/product/detail.html?product_no=27699",
+      "line": "라인 미표기",
+      "rare": null,
+      "checked": "2026-12-08T04:48:21.829100+00:00"
     }
   ]
 }

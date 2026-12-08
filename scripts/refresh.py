@@ -18,6 +18,8 @@ SOURCES = [
     ("POP RACE", "손오공몰", "https://50mall.co.kr", "팝레이스", r"팝\s*레이스|pop\s*race"),
     ("POP RACE", "카자몰", "https://cazamall.co.kr", "팝레이스", r"팝\s*레이스|pop\s*race"),
     ("Hot Wheels", "디디토이", "https://ddtoy.co.kr", "핫휠", r"핫\s*휠|hot\s*wheels"),
+    ("Hot Wheels", "토이멀티샵", "https://toymshop.com", "핫휠", r"핫\s*휠|hot\s*wheels"),
+    ("Hot Wheels", "토이마루", "https://toymaru.com", "핫휠", r"핫\s*휠|hot\s*wheels"),
 ]
 # Retailer product numbers for collector editions shared by the user.
 WATCH = {
@@ -85,7 +87,7 @@ def collect(source, result):
             url = f"{base}/product/detail.html?product_no={item}"
             raw = fetch(url).decode("utf8", "replace")
             node = product(raw)
-            name = html.unescape(node.get("name", "")).strip()
+            name = re.sub(r"<br\s*/?>", " ", html.unescape(node.get("name", "")), flags=re.I).strip()
             if not name:
                 raise ValueError("상품 정보 확인 실패")
             offer = node.get("offers", {})
