@@ -25,3 +25,5 @@ main:has(#thumbnail-view:checked) article small, main:has(#thumbnail-view:checke
 }
 
 #display-ad{margin:16px 0;padding:12px;text-align:center;border:1px solid #cdd3db;background:#fafafa;color:#535d69;border-radius:6px}
+
+.catalog li{padding:.65rem 0;border-bottom:1px solid #ddd;line-height:1.6;overflow-wrap:anywhere}.catalog ul{padding-left:1.3rem}

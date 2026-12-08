@@ -1,4 +1,6 @@
 """Prepare a reviewed Pages release and operational work queues."""
+from search_pages import publish
+
 import csv
 import hashlib
 import json
@@ -105,6 +107,7 @@ def build(root, out, now):
         task(TEAMS[2], shop, state, "자동 수집·사실정보 재표시 조건 검토 및 사진 이용 범위 별도 확인", record.get("evidence") or evidence)
     task(TEAMS[5], "광고 수익", "조사", "광고 게재 가능 여부, 월 페이지뷰, 실측 페이지 RPM을 검증", "https://support.google.com/adsense/answer/112030?hl=ko")
     task(TEAMS[5], "서버 운영비", "조사", "서버·도메인·전송량·백업·재고 수집·운영 인건비의 월 견적을 갱신", "https://aws.amazon.com/lightsail/pricing/")
+    publish(site, rows)
     inventory["items"] = rows
     inventory["shops"] = [s for s in inventory["shops"] if controls["sources"].get(s, {}).get("status") != "paused"]
     (site / "inventory.json").write_text(json.dumps(inventory, ensure_ascii=False))
