@@ -2,6 +2,7 @@
 import csv
 import hashlib
 import json
+import math
 import shutil
 import tempfile
 from collections import Counter
@@ -55,7 +56,7 @@ def build(root, out, now):
     for name in ("index.html", "style.css", "app.js"):
         shutil.copy(public / name, site / name)
     partners = read(root / "ops/partners.json")
-    proposals = []
+
     tasks = []
     def task(team, subject, state, action, evidence=""):
         tasks.append((team, subject, state, action, evidence))
@@ -108,15 +109,10 @@ def build(root, out, now):
             stage = lead.get("stage", "후보")
             if stage not in {"후보", "제안 준비", "협의 중", "시험 운영", "계약", "종료"}:
                 raise ValueError(f"영업 단계 확인 필요 {shop}")
-            action = lead.get("next_action", "담당 창구 확인 및 상품 정보·사진 제공 범위 협의")
+            action = lead.get("next_action", "추천 수수료율·구매 귀속 기간·취소 차감·현금 정산 가능 여부 조사")
             task(TEAMS[5], shop, stage, action, evidence)
-            if stage in {"후보", "제안 준비"}:
-                proposals.append(f"## {shop}\n\n안녕하세요. 국내 미니카 판매 정보를 정리하는 미니카 재고 도감을 운영하고 있습니다. "
-                                 f"이번 조사에서 귀사의 판매 상품 {counts[shop]}건을 확인했습니다. "
-                                 "상품명·가격·재고 확인일을 표시하고 구매 고객을 귀사의 상품 페이지로 안내하는 제휴를 제안드립니다. "
-                                 "주간 재고 피드 제공 가능 여부와 공개 도감에서 사용할 수 있는 이미지 범위를 알려주실 수 있을까요? "
-                                 "시험 기간과 유입 측정 방식, 수수료 유무는 협의 후 문서로 정하고 싶습니다.\n")
-    (report / "partner-drafts.md").write_text("# 판매점 제휴 제안 초안\n\n" + "\n".join(proposals))
+    task(TEAMS[5], "광고 수익", "조사", "광고 게재 가능 여부, 월 페이지뷰, 실측 페이지 RPM을 검증", "https://support.google.com/adsense/answer/112030?hl=ko")
+    task(TEAMS[5], "서버 운영비", "조사", "서버·도메인·전송량·백업·재고 수집·운영 인건비의 월 견적을 갱신", "https://aws.amazon.com/lightsail/pricing/")
     inventory["items"] = rows
     inventory["shops"] = [s for s in inventory["shops"] if controls["sources"].get(s, {}).get("status") != "paused"]
     (site / "inventory.json").write_text(json.dumps(inventory, ensure_ascii=False))
@@ -133,11 +129,25 @@ def build(root, out, now):
     if model["conversion"] > 1 or model["commission"] > 1:
         raise ValueError("전환율과 수수료율은 0에서 1 사이")
     referral = model["clicks"] * model["conversion"] * model["order_value"] * model["commission"]
+    views = model.get("pageviews", 0)
+    rpm = model.get("page_rpm", 0)
+    ads = views * rpm / 1000
+    fees = model["partners"] * model["monthly_fee"]
+    cost = model["monthly_cost"] + sum(model.get(k, 0) for k in ("server", "traffic_backup", "domain", "collection", "labor"))
+    per_view = (ads + referral) / views if views else 0
+    threshold = 0 if fees >= cost else math.ceil((cost - fees) / per_view) if per_view else None
+    notes = (root / "ops/business-research.md")
+    research = notes.read_text() if notes.exists() else ""
+    result = (f"\n\n## 월간 가정 계산\n\n월 {views:,} PV에서 광고 {ads:,.0f}원, "
+              f"판매 수수료 {referral:,.0f}원, 제휴 고정료 {fees:,.0f}원, 비용 {cost:,.0f}원, "
+              f"예상 손익 {ads+referral+fees-cost:,.0f}원. "
+              f"현재 클릭·전환 비율과 고정비가 유지될 때 손익분기 월 PV는 {threshold if threshold is not None else '산출 불가'}.\n")
+    (report / "business-model.md").write_text(research + result)
     summary = dict(generated=now.isoformat(), shops=len(inventory["shops"]), offers=len(rows),
                    photos=sum(bool(r["image"]) for r in rows), shared_image_hashes=sum(n > 1 for k,n in hashes.items() if k),
                    issues=inventory["issues"], monthly_scenario_krw=dict(referral=referral,
-                   partner_fees=model["partners"]*model["monthly_fee"],
-                   contribution=referral+model["partners"]*model["monthly_fee"]-model["monthly_cost"]))
+                   ads=ads, operating_cost=cost, breakeven_pageviews=threshold, partner_fees=fees,
+                   contribution=ads+referral+fees-cost))
     (report / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2))
     return summary
 
