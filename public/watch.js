@@ -71,6 +71,14 @@ function renderWatch() {
     body.append(element('h2',model.name));
     const offers = items.filter(i => i.model === key).sort((a,b) => a.price-b.price);
     if (offers.length) {
+      const pictured = offers.find(o => o.image);
+      if (pictured) {
+        const img = document.createElement('img');
+        img.src = pictured.image;
+        img.alt = pictured.name;
+        img.loading = 'lazy';
+        row.append(img);
+      }
       body.append(element('strong','확인 최저가 ' + offers[0].price.toLocaleString('ko-KR') + '원'));
       for (const offer of offers) {
         const link = element('a',offer.shop + ' · ' + offer.price.toLocaleString('ko-KR') + '원 · ' + date(offer.checked));

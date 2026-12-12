@@ -89,7 +89,11 @@ def build(root, out, now):
         allowed = (ext and decision.get("sha256") == digest and decision.get("status") == "approved"
                    and decision.get("reviewer") and decision.get("evidence") and decision.get("scope") == "public-thumbnail"
                    and (not decision.get("expires") or date.fromisoformat(decision["expires"]) >= now.date()))
-        if allowed:
+        restored = (url not in controls["photos"] and ext and
+                    controls.get("restored_photos", {}).get(url) == digest)
+        if restored:
+            task(TEAMS[2], item["name"], "복원 사진", "재게시 이용 근거 확인", url)
+        if allowed or restored:
             result["image"] = f"photos/{digest}.{ext}"
             shutil.copyfile(candidate, site / result["image"])
         else:
@@ -114,7 +118,7 @@ def build(root, out, now):
     prior = root / "prior-history.json"
     update_history(site, inventory, prior if prior.exists() else root / "build/site/history.json")
     (site / "inventory.json").write_text(json.dumps(inventory, ensure_ascii=False))
-    task(TEAMS[4], "Pages", "빌드 완료", f"게시 {len(rows)}건 / 승인 사진 {sum(bool(r['image']) for r in rows)}건")
+    task(TEAMS[4], "Pages", "빌드 완료", f"게시 {len(rows)}건 / 게시 사진 {sum(bool(r['image']) for r in rows)}건")
     with (report / "teams.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(("팀", "대상", "상태", "작업 또는 결과", "근거"))

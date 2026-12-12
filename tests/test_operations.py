@@ -31,6 +31,10 @@ class ReleaseTest(unittest.TestCase):
                 (root / "ops/reviews.json").write_text(json.dumps(review))
                 return build(root, root / name, now)
             self.assertEqual(run("pending")["photos"], 0)
+            review["restored_photos"] = {url: image_info(image)[1]}
+            self.assertEqual(run("restored")["photos"], 1)
+            review["photos"][url] = {"status": "revoked"}
+            self.assertEqual(run("revoked")["photos"], 0)
             review["photos"][url] = dict(status="approved", scope="public-thumbnail", reviewer="ops",
                 evidence="permission-1", sha256=image_info(image)[1])
             summary = run("approved")
